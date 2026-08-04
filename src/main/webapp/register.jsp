@@ -5,42 +5,20 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>User Registration</title>
+<title>Register</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
 
 body{
-    font-family: Arial, sans-serif;
-    background-color:#f2f2f2;
+    background:linear-gradient(135deg,#198754,#0d6efd);
+    height:100vh;
 }
 
-.container{
-    width:350px;
-    margin:80px auto;
-    background:white;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 0 10px gray;
-}
-
-input{
-    width:100%;
-    padding:10px;
-    margin-top:10px;
-    margin-bottom:15px;
-}
-
-button{
-    width:100%;
-    padding:10px;
-    background:green;
-    color:white;
+.card{
     border:none;
-    cursor:pointer;
-}
-
-button:hover{
-    background:darkgreen;
+    border-radius:20px;
 }
 
 </style>
@@ -48,30 +26,122 @@ button:hover{
 </head>
 <body>
 
-<div class="container">
+<div class="container h-100">
 
-<h2>User Registration</h2>
+<div class="row h-100 justify-content-center align-items-center">
+
+<div class="col-md-6">
+
+<div class="card shadow-lg">
+
+<div class="card-body p-5">
+
+<h2 class="text-center text-success mb-4">
+Create Account
+</h2>
+
+<%
+String message = (String)request.getAttribute("message");
+if(message != null){
+%>
+
+<div class="alert alert-danger text-center">
+<%=message %>
+</div>
+
+<%
+}
+%>
 
 <form action="register" method="post">
 
-<label>Name</label>
-<input type="text" name="name" required>
+<div class="mb-3">
 
-<label>Email</label>
-<input type="email" name="email" required>
+<label class="form-label">Full Name</label>
 
-<label>Password</label>
-<input type="password" name="password" required>
+<input
+type="text"
+class="form-control"
+name="name"
+placeholder="Enter your name"
+required>
 
-<button type="submit">
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Email Address</label>
+
+<input
+type="email"
+class="form-control"
+name="email"
+placeholder="Enter your email"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Password</label>
+
+<input
+type="password"
+class="form-control"
+name="password"
+placeholder="Create password"
+required>
+
+</div>
+
+<div class="d-grid">
+
+<button
+type="submit"
+class="btn btn-success btn-lg">
+
 Register
+
 </button>
+
+</div>
 
 </form>
 
+<hr>
+
+<div class="text-center">
+
+Already have an account?
+
+<a href="login.jsp">
+
+Login Here
+
+</a>
+
+</div>
+
 <br>
 
-<a href="login.jsp">Already have an account? Login</a>
+<div class="text-center">
+
+<a href="index.jsp"
+class="btn btn-outline-secondary">
+
+Home
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
 
 </div>
 
